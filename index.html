@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bir Hikâyenin En Güzel Hâli 💙</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: #f5e9d0;
+    font-family: Georgia, serif;
+    background: radial-gradient(ellipse at 50% 40%, #344966, #17253b 52%, #080e19);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .5;
+    background-image:
+      radial-gradient(2px 2px at 10% 20%, white 99%, transparent),
+      radial-gradient(2px 2px at 80% 30%, #e8d6aa 99%, transparent),
+      radial-gradient(1px 1px at 35% 70%, white 99%, transparent),
+      radial-gradient(2px 2px at 90% 85%, white 99%, transparent),
+      radial-gradient(1px 1px at 65% 15%, #e8d6aa 99%, transparent);
+    background-size: 220px 220px;
+}
+
+.game {
+    min-height: 100vh;
+    max-width: 900px;
+    margin: auto;
+    padding: 65px 18px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(29px, 5vw, 44px);
+    font-weight: normal;
+    color: #f5e8ca;
+    margin: 15px 0;
+    text-shadow: 0 0 25px #d6b66b55;
+}
+
+.subtitle {
+    color: #cbd4e1;
+    font-size: 15px;
+    margin-top: 4px;
+}
+
+.scene {
+    width: 100%;
+    max-width: 670px;
+    min-height: 350px;
+    margin-top: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(35px, 12vw, 110px);
+    position: relative;
+    border-bottom: 2px solid #9e8047;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 100%, #d4ad5b25, transparent 65%);
+}
+
+.scene::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 300px;
+    height: 340px;
+    background: linear-gradient(#e7c77b22, transparent);
+    clip-path: polygon(35% 0, 65% 0, 100% 100%, 0 100%);
+}
+
+.animal {
+    cursor: pointer;
+    position: relative;
+    z-index: 2;
+    transition: transform .25s, filter .25s;
+    user-select: none;
+}
+
+.animal:hover {
+    transform: translateY(-9px) scale(1.06);
+    filter: drop-shadow(0 0 18px #e7c77b77);
+}
+
+.animal:active { transform: scale(.94); }
+
+.character {
+    width: 150px;
+    height: 165px;
+    position: relative;
+    filter: drop-shadow(0 12px 10px #0007);
+}
+
+/* Civciv */
+.chick-body {
+    position: absolute;
+    width: 105px;
+    height: 108px;
+    left: 22px;
+    top: 42px;
+    background: #f6cf60;
+    border-radius: 48% 48% 43% 43%;
+    box-shadow: inset -9px -8px #e1ae42;
+}
+
+.chick-wing {
+    position: absolute;
+    width: 34px;
+    height: 45px;
+    left: 15px;
+    top: 83px;
+    background: #eab83f;
+    border-radius: 50%;
+    transform: rotate(-25deg);
+}
+
+.chick-eye {
+    position: absolute;
+    width: 10px;
+    height: 13px;
+    background: #30252a;
+    border-radius: 50%;
+    top: 76px;
+    z-index: 3;
+}
+
+.chick-eye.left { left: 51px; }
+.chick-eye.right { left: 94px; }
+
+.chick-cheek {
+    position: absolute;
+    width: 17px;
+    height: 10px;
+    background: #f18c83;
+    border-radius: 50%;
+    top: 96px;
+    z-index: 3;
+}
+
+.chick-cheek.left { left: 35px; }
+.chick-cheek.right { left: 105px; }
+
+.chick-beak {
+    position: absolute;
+    top: 91px;
+    left: 72px;
+    width: 0;
+    height: 0;
+    border-left: 9px solid transparent;
+    border-right: 9px solid transparent;
+    border-top: 14px solid #e98237;
+    z-index: 4;
+}
+
+.chick-feather {
+    position: absolute;
+    top: 25px;
+    left: 70px;
+    width: 14px;
+    height: 28px;
+    background: #f6cf60;
+    border-radius: 100% 0 100% 0;
+    transform: rotate(-25deg);
+}
+
+/* Maymun */
+.monkey-head {
+    position: absolute;
+    width: 112px;
+    height: 108px;
+    left: 19px;
+    top: 30px;
+    background: #986344;
+    border-radius: 48% 48% 45% 45%;
+    box-shadow: inset -8px -7px #75452f;
+}
+
+.monkey-ear {
+    position: absolute;
+    width: 37px;
+    height: 39px;
+    top: 64px;
+    background: #986344;
+    border-radius: 50%;
+}
+
+.monkey-ear.left { left: 5px; }
+.monkey-ear.right { right: 5px; }
+
+.monkey-face {
+    position: absolute;
+    width: 84px;
+    height: 63px;
+    top: 73px;
+    left: 33px;
+    background: #edcba5;
+    border-radius: 48%;
+    z-index: 2;
+}
+
+.monkey-eye {
+    position: absolute;
+    width: 9px;
+    height: 12px;
+    top: 67px;
+    background: #211b1b;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.monkey-eye.left { left: 51px; }
+.monkey-eye.right { left: 91px; }
+
+.monkey-smile {
+    position: absolute;
+    width: 27px;
+    height: 13px;
+    top: 105px;
+    left: 63px;
+    border-bottom: 3px solid #70452f;
+    border-radius: 50%;
+    z-index: 4;
+}
+
+.monkey-cheek {
+    position: absolute;
+    width: 14px;
+    height: 9px;
+    top: 101px;
+    background: #e99591;
+    border-radius: 50%;
+    z-index: 3;
+}
+
+.monkey-cheek.left { left: 38px; }
+.monkey-cheek.right { left: 104px; }
+
+.tail {
+    position: absolute;
+    width: 48px;
+    height: 58px;
+    border: 8px solid #986344;
+    border-left: 0;
+    border-bottom: 0;
+    border-radius: 0 40px 0 0;
+    right: -8px;
+    bottom: 1px;
+    transform: rotate(20deg);
+}
+
+.bubble {
+    position: absolute;
+    top: -48px;
+    left: 50%;
+    transform: translateX(-50%) scale(.7);
+    opacity: 0;
+    white-space: nowrap;
+    padding: 10px 14px;
+    background: #f0dfb9;
+    color: #17243a;
+    border: 1px solid #c7a35c;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: .25s;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.bubble.show {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+}
+
+.flower {
+    font-size: 55px;
+    margin-top: 30px;
+    cursor: pointer;
+    filter: drop-shadow(0 0 14px #e6c16c66);
+    transition: transform .3s, filter .3s;
+    animation: float 3s ease-in-out infinite;
+}
+
+.flower:hover {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 25px #f1cf82);
+}
+
+@keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
+}
+
+.instruction {
+    color: #aeb8c8;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+/* Mektup */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #02050bdc;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+    backdrop-filter: blur(8px);
+}
+
+.modal.show {
+    display: flex;
+    animation: fadeIn .5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.letter {
+    width: 100%;
+    max-width: 440px;
+    padding: 38px 25px;
+    border: 1px solid #b99a5c;
+    background: linear-gradient(145deg, #1c2a40, #0c1422);
+    box-shadow: 0 0 70px #d5ae5b22;
+    text-align: center;
+    animation: letterIn .7s ease;
+}
+
+@keyframes letterIn {
+    from { transform: translateY(35px) scale(.94); opacity: 0; }
+    to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.letter h2 {
+    font-weight: normal;
+    color: #e9d4a7;
+    font-size: 25px;
+    margin: 0 0 25px;
+}
+
+.poem {
+    color: #e9e9e9;
+    font-size: 18px;
+    line-height: 2;
+    white-space: pre-line;
+}
+
+.signature {
+    margin-top: 25px;
+    color: #9fc6ff;
+    font-size: 19px;
+}
+
+.close {
+    margin-top: 28px;
+    padding: 10px 24px;
+    border: 1px solid #b99a5c;
+    background: transparent;
+    color: #f3e5c7;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.close:hover { background: #b99a5c22; }
+
+@media (max-width: 480px) {
+    .game { padding-top: 50px; }
+    .scene { min-height: 300px; gap: 18px; }
+    .character { transform: scale(.85); }
+    .animal:hover { transform: translateY(-5px) scale(.9); }
+    .poem { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="game">
+
+    <h1>Bir Hikâyenin En Güzel Hâli</h1>
+
+    <p class="subtitle">
+        Bu küçük dünya, senin için hazırlandı. 💙
+    </p>
+
+    <section class="scene">
+
+        <div class="animal" id="chick" role="button" tabindex="0"
+             aria-label="Civcive tıkla">
+
+            <div class="bubble" id="chickBubble">Cik cik! 🐥</div>
+
+            <div class="character">
+                <div class="chick-feather"></div>
+                <div class="chick-wing"></div>
+                <div class="chick-body"></div>
+                <div class="chick-eye left"></div>
+                <div class="chick-eye right"></div>
+                <div class="chick-cheek left"></div>
+                <div class="chick-cheek right"></div>
+                <div class="chick-beak"></div>
+            </div>
+        </div>
+
+        <div class="animal" id="monkey" role="button" tabindex="0"
+             aria-label="Maymuna tıkla">
+
+            <div class="bubble" id="monkeyBubble">Uuu aa! 🐒</div>
+
+            <div class="character">
+                <div class="tail"></div>
+                <div class="monkey-ear left"></div>
+                <div class="monkey-ear right"></div>
+                <div class="monkey-head"></div>
+                <div class="monkey-face"></div>
+                <div class="monkey-eye left"></div>
+                <div class="monkey-eye right"></div>
+                <div class="monkey-cheek left"></div>
+                <div class="monkey-cheek right"></div>
+                <div class="monkey-smile"></div>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="flower" id="flower" role="button" tabindex="0"
+         aria-label="Mektubu aç">💐</div>
+
+    <p class="instruction">
+        Çiçeğe dokun, küçük bir sürpriz seni bekliyor.
+    </p>
+
+</main>
+
+<!-- Gerçek hayvan ses kayıtları -->
+<audio id="chickSound"
+src="https://www.orangefreesounds.com/wp-content/uploads/2015/11/Baby-chicks-chirping-sound.mp3"
+preload="none"></audio>
+
+<audio id="monkeySound"
+src="https://slapalert.com/assets/sounds/monkey.53586f09.mp3"
+preload="none"></audio>
+
+<div class="modal" id="modal">
+    <div class="letter">
+        <h2>Sana küçük bir not... 💙</h2>
+
+        <div class="poem">Gözlerinde kayboldum
+Hayatında var olduğum
+Düşlerimde hayal kurduğum
+Sonsuz aşkı bulduğum</div>
+
+        <div class="signature">- Yusuf 💙</div>
+
+        <button class="close" id="close">Kapat</button>
+    </div>
+</div>
+
+<script>
+const chick = document.getElementById("chick");
+const monkey = document.getElementById("monkey");
+const flower = document.getElementById("flower");
+const modal = document.getElementById("modal");
+
+function playAnimalSound(id) {
+    const sound = document.getElementById(id);
+
+    sound.pause();
+    sound.currentTime = 0;
+    sound.volume = 0.55;
+
+    sound.play().catch(() => {
+        alert("Ses yüklenemedi. İnternet bağlantını kontrol et.");
+    });
+}
+
+function showBubble(id) {
+    const bubble = document.getElementById(id);
+
+    bubble.classList.remove("show");
+    void bubble.offsetWidth;
+    bubble.classList.add("show");
+
+    setTimeout(() => {
+        bubble.classList.remove("show");
+    }, 1800);
+}
+
+function chickClick() {
+    showBubble("chickBubble");
+    playAnimalSound("chickSound");
+}
+
+function monkeyClick() {
+    showBubble("monkeyBubble");
+    playAnimalSound("monkeySound");
+}
+
+function openLetter() {
+    modal.classList.add("show");
+}
+
+function closeLetter() {
+    modal.classList.remove("show");
+}
+
+chick.addEventListener("click", chickClick);
+monkey.addEventListener("click", monkeyClick);
+flower.addEventListener("click", openLetter);
+
+document.getElementById("close").addEventListener("click", closeLetter);
+
+modal.addEventListener("click", function(event) {
+    if (event.target === modal) closeLetter();
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeLetter();
+
+    if (event.key === "Enter" || event.key === " ") {
+        if (document.activeElement === chick) chickClick();
+        if (document.activeElement === monkey) monkeyClick();
+        if (document.activeElement === flower) openLetter();
+    }
+});
+</script>
+
+</body>
+</html>
